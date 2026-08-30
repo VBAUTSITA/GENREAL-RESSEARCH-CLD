@@ -1,0 +1,17 @@
+services:
+  dealbot:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "8080:8080"
+    volumes:
+      - dealbot-data:/data
+      # Your live watchlist, editable without a rebuild.
+      - ./watchlist.yml:/app/watchlist.yml:ro
+    environment:
+      DEALBOT_WATCHLIST_PATH: /app/watchlist.yml
+      DEALBOT_BROWSER_PROFILE_DIR: /data/browser-profile
+
+volumes:
+  dealbot-data:

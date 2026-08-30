@@ -1,0 +1,28 @@
+# fly.io deploy. A shared-cpu-1x with 1GB is enough; Chromium needs the RAM.
+app = "bestbuy-deal-bot"
+primary_region = "sea"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  DEALBOT_DATA_DIR = "/data"
+  DEALBOT_WATCHLIST_PATH = "/data/watchlist.yml"
+  DEALBOT_BROWSER_PROFILE_DIR = "/data/browser-profile"
+  DEALBOT_PORT = "8080"
+
+[[mounts]]
+  source = "dealbot_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # Never scale to zero: a sleeping watcher misses the drop.
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"
