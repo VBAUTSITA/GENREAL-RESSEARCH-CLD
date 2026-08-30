@@ -1,0 +1,29 @@
+# Items you are actively hunting. `sku` is the number in the Best Buy URL.
+items:
+  - sku: "6565837"
+    label: "ASUS ROG Strix G16 (RTX 4070)"
+    target_price: 1099.00      # buy-now price, ignores all other rules
+    min_discount_pct: 18       # vs. the 90-day observed median, not list price
+    ceiling_price: 1399.00     # never alert above this
+    percentile_threshold: 10   # or: cheapest 10% of prices we have ever logged
+    autobuy_eligible: true     # approving this alert may run checkout
+    quantity: 1
+
+  - sku: "6535485"
+    label: "Lenovo Legion Pro 5i"
+    min_discount_pct: 20
+    ceiling_price: 1500.00
+    autobuy_eligible: false    # alert only — you click through yourself
+
+  - sku: "6418599"
+    label: "Sony WH-1000XM5"
+    target_price: 279.00
+
+# Optional: sweep an entire category for laptops you have not listed.
+# Anything found here is alert-only; discovery never triggers a purchase.
+discovery:
+  enabled: true
+  category_id: "abcat0502005"   # Gaming laptops
+  max_price: 1800
+  min_list_discount_pct: 25
+  min_discount_pct: 22          # applied against observed history once it exists
